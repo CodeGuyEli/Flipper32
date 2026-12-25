@@ -41,6 +41,12 @@ jobs:
             artifact_name: flipper-fatalcore
             chip: esp32s3
             flash_size: 16MB
+          - name: m5stick_s3
+            script_key: m5stick_s3
+            build_dir: build_m5stick_s3
+            artifact_name: flipper-m5stick-s3
+            chip: esp32s3
+            flash_size: 8MB
 
     steps:
       - name: Checkout code
@@ -314,6 +320,7 @@ jobs:
             [flipper-lilygo-t-embed-cc1101]=t-embed
             [flipper-esp32s3-generic]=esp32s3_generic
             [flipper-fatalcore]=fatalcore
+            [flipper-m5stick-s3]=m5stick_s3
             [flipper-waveshare-c6-1.9]=waveshare_c6_1.9
           )
           for d in dist/*/; do
