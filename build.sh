@@ -20,6 +20,7 @@ declare -A TARGETS=(
     ["t_embed"]="esp32s3"
     ["fatalcore"]="esp32s3"
     ["paradoxt"]="esp32s3"
+    ["m5stick_s3"]="esp32s3"
 )
 declare -A NAMES=(
     ["esp32s3"]="esp32s3_generic"
@@ -29,6 +30,7 @@ declare -A NAMES=(
     ["t_embed"]="lilygo_t_embed_cc1101"
     ["fatalcore"]="fatalcore"
     ["paradoxt"]="paradoxt"
+    ["m5stick_s3"]="m5stick_s3"
 )
 declare -A DIRS=(
     ["esp32s3"]="build_s3"
@@ -38,12 +40,13 @@ declare -A DIRS=(
     ["t_embed"]="build_t_embed"
     ["fatalcore"]="build_fatalcore"
     ["paradoxt"]="build_paradoxt"
+    ["m5stick_s3"]="build_m5stick_s3"
 )
 
 usage() {
     cat <<EOF
 Usage: $(basename "$0") --board <name> [options]
-Boards: esp32s3, waveshare_c6, waveshare_c6_1.9, waveshare_c6_1.47, t_embed, fatalcore, paradoxt
+Boards: esp32s3, waveshare_c6, waveshare_c6_1.9, waveshare_c6_1.47, t_embed, fatalcore, paradoxt, m5stick_s3
 Options: -p|--port, -m|--monitor, --build-only
 EOF
 }
@@ -86,7 +89,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "${SELECTED_BOARD}" || -z "${NAMES[$SELECTED_BOARD]+x}" ]]; then
-    echo "Error: Valid --board required (esp32s3, waveshare_c6, t_embed)." >&2
+    echo "Error: Valid --board required. Run with --help to see available boards." >&2
     exit 1
 fi
 
